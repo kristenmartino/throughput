@@ -30,12 +30,10 @@ module.exports = {
       'With availability {{c1.avail|%0}}, performance {{c1.perf|%0}} and quality {{c1.qual|%0}}, OEE is {{c1.oee|%1}}. Averaging the three ({{c1.oeeAvg|%1}}) overstates it. Raising performance to {{c1.perf2|%0}} lifts OEE to {{c1.oee2|%1}}. (Computed)',
       'Look at the three factors before the total: the same OEE can come from long changeovers (availability) or from slow cycles (performance), and the fixes differ. (Read, Vorne)'
     ] },
-    { id: 'coo1-5', title: 'The operations update for the CEO and board', bok: 'C1.E', status: D, levels: [VP, C], sources: ['leanDm'], body: [
-      'A board update from operations answers four questions: are we safe, are customers getting what we promised, are we on the cost and cash plan, and what decisions or risks need the board. Detail stays in the appendix. (Inferred)',
-      'Lead with the few measures the board already tracks, against plan and against last year, then the two or three causes behind any miss and what is being done, with dates. (Inferred)',
-      'Bring bad news early and with a plan. A miss first seen in the board pack damages trust more than the miss itself. (Inferred)',
-      'Keep the measures stable from quarter to quarter. Changing what is reported when results turn bad looks like hiding them. (Inferred)',
-      'Board communication as a whole belongs to Blast Radius. This lesson covers only what operations reports, and stands in until that module exists. (Inferred)'
+    { id: 'coo1-5', title: 'The operations update for the CEO and board', bok: 'C1.E', status: D, levels: [VP, C], sources: ['leanDm'], outside: ['br-bd-1', 'br-bd-3', 'br-bd-4', 'br-bd-6'], body: [
+      'Board communication lives in Blast Radius, which owns that module for the executive study apps. Its lessons on what the board needs, the quarterly update, incident briefings and hard questions are linked below. (Read, Blast Radius content/board.js, Dec 1)',
+      'An operations update answers four questions: are we safe, are customers getting what we promised, are we on the cost and cash plan, and what decisions or risks need the board. (Inferred)',
+      'Two rules matter most here. Keep the same measures every quarter; swapping a measure after a miss looks like hiding it. Bring bad news early, to the CEO and the board chair first, with what is being done and when the next update comes. (Read, Blast Radius bd-3 and bd-4; the point about swapping a measure after a miss is Inferred)'
     ] }
   ],
   questions: [

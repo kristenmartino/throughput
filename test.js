@@ -166,7 +166,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
         await page.goto(URL + '#lesson-' + l.id); await page.waitForSelector('.prose');
         const n = await page.locator('[data-act="pick"]').evaluateAll(b => new Set(b.map(x => x.dataset.id)).size);
         ok(n === d.questions.filter(q => q.lesson === l.id).length, l.id + ': its questions shown (' + n + ')');
-        ok(await page.locator('.src li').count() === l.sources.length && l.sources.length > 0, l.id + ': sources listed');
+        ok(await page.locator('.src:not(.outside) li').count() === l.sources.length && l.sources.length > 0, l.id + ': sources listed');
         ok(await page.locator('figure.lfig svg.fig').count() === (l.figs || []).length, l.id + ': ' + (l.figs || []).length + ' figure(s) drawn');
         if (['overview', 'analyze', 'improve', 'control'].includes(d.id) || d.lane === 'supply-chain') {   // Phase 2 and 3: every keyed answer is marked right in the page
           for (const q of d.questions.filter(x => x.lesson === l.id)) {
@@ -487,6 +487,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     await page.goto(URL + '#lesson-coo1-5'); await page.waitForSelector('.stem');
     const shown = await page.locator('.stem').count(), all = BANK.decks.find(d => d.id === 'coo1').questions.filter(q => q.lesson === 'coo1-5');
     ok(shown === all.filter(q => q.levels.indexOf('c-level') !== -1).length, 'lesson questions follow the filter (' + shown + ')');
+    ok((await page.locator('#lesson-outside a').evaluateAll(as => as.map(a => a.getAttribute('href')))).join() === ['bd-1', 'bd-3', 'bd-4', 'bd-6'].map(x => 'https://claude.ai/artifact/QbeJDU4G7k8QAM4pEM5DJw#lesson-' + x).join() && /Blast Radius/.test(await page.locator('.prose').first().textContent()), 'coo1-5 links the Blast Radius board lessons');
     await page.goto(URL + '#lane-supply-chain'); await page.waitForSelector('#supply-chain-cpo1');
     ok(await page.locator('#lv-h').count() === 0, 'supply chain lane has no level filter');
     ok(await page.locator('#supply-chain-cpo1 a[href="#deck-cpo1"]').count() === 1, 'supply chain lane links the CPO deck');

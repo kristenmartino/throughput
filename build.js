@@ -10,6 +10,7 @@ const { validateSims } = require('./vendor/study-kit/tools/sims-validate.js');
 const L = require('./lanes.js');
 const NUM = require('./math/numbers.js');
 const SRC = require('./content/sources.js');
+const OUT = require('./content/outside.js');   // links into the other study apps
 
 const errors = [];
 const laneIds = [], sectionIds = [], seen = new Set();
@@ -74,8 +75,9 @@ const DECKS = ['overview', 'define', 'measure', 'analyze', 'improve', 'control',
     if (l.status !== 'Draft' && l.status !== '') errors.push(lw + ': status must be Draft or empty');
     for (const p of l.body) if (!/\([^()]*\b(Read|Relayed|Inferred|Computed|computed)\b[^()]*\)\s*$/.test(p)) errors.push(lw + ': every paragraph needs a tier tag: ' + p.slice(0, 60));
     for (const k of l.sources) if (!SRC[k]) errors.push(lw + ': unknown source ' + k);
+    for (const k of (l.outside || [])) if (!OUT[k]) errors.push(lw + ': unknown outside link ' + k);
     const figs = (l.figs || []).map(g => { if (!(g.after >= 0 && g.after < l.body.length) || FIGS.kinds.indexOf(g.kind) === -1) { errors.push(lw + ': bad figure ' + JSON.stringify(g)); return null; } return Object.assign({ after: g.after, kind: g.kind }, FIGS.draw(g.kind, NUMS)); }).filter(Boolean);
-    return { id: l.id, title: l.title, bok: l.bok, status: l.status, levels: lv(l, lw), body: l.body.map(p => fill(p, lw)), sources: l.sources.map(k => SRC[k]).filter(Boolean), figs };
+    return { id: l.id, title: l.title, bok: l.bok, status: l.status, levels: lv(l, lw), body: l.body.map(p => fill(p, lw)), sources: l.sources.map(k => SRC[k]).filter(Boolean), outside: (l.outside || []).map(k => OUT[k]).filter(Boolean), figs };
   });
   if (o && lessons.length !== o.counts.length) errors.push(w + ': ' + o.counts.length + ' lessons in the approved outline, got ' + lessons.length);
   const pos = [0, 0, 0, 0];
