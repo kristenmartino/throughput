@@ -89,6 +89,7 @@ module.exports = {
   oeeVorne: ['Vorne (leanproduction.com): OEE, the share of planned production time that is truly productive', 'https://leanproduction.com/oee', 'Read (opened Nov 25)'],
   tiered: ['KAIZEN Institute: How daily management should be structured in a manufacturing plant (tiered meetings, escalation)', 'https://kaizen.com/insights/daily-management-manufacturing-plant/', 'Read (opened Nov 25)'],
   leanDm: ['Lean Blog (2026): Lean daily management, what it is and how to get started', 'https://www.leanblog.org/2026/04/lean-daily-management-what-how-start/', 'Read (opened Nov 25)'],
+  brBoard: ['Blast Radius: Board and executive communication module (content/board.js, lessons bd-1..bd-6)', 'https://claude.ai/artifact/QbeJDU4G7k8QAM4pEM5DJw#lesson-bd-1', 'Read (Dec 1)'],
   ccc: ['Association for Financial Professionals: Cash conversion cycle (CCC = DIO + DSO − DPO)', 'https://www.financialprofessionals.org/training-resources/resources/articles/Details/cash-conversion-cycle-what-is-it-and-how-can-you-improve-it', 'Read (opened Nov 25)'],
   ascmIbp: ['ASCM Insights: Making the case for integrated business planning (S&OP, SIOP, IBP)', 'https://www.ascm.org/ascm-insights/making-the-case-for-integrated-business-planning', 'Read (opened Nov 25)'],
   sop5: ['SAPinsider: Five essential steps of S&OP (data gathering, demand, supply, pre-S&OP, executive S&OP)', 'https://sapinsider.org/five-essential-steps-of-sales-and-operations-planning-to-achieve-an-integrated-business-plan/', 'Read (opened Nov 25)'],
