@@ -488,6 +488,7 @@ function ok(c, m) { if (c) pass++; else { fails.push(m); console.log('FAIL', m);
     const shown = await page.locator('.stem').count(), all = BANK.decks.find(d => d.id === 'coo1').questions.filter(q => q.lesson === 'coo1-5');
     ok(shown === all.filter(q => q.levels.indexOf('c-level') !== -1).length, 'lesson questions follow the filter (' + shown + ')');
     ok((await page.locator('#lesson-outside a').evaluateAll(as => as.map(a => a.getAttribute('href')))).join() === ['bd-1', 'bd-3', 'bd-4', 'bd-6'].map(x => 'https://claude.ai/artifact/QbeJDU4G7k8QAM4pEM5DJw#lesson-' + x).join() && /Blast Radius/.test(await page.locator('.prose').first().textContent()), 'coo1-5 links the Blast Radius board lessons');
+    ok(await page.locator('#lesson-outside').evaluate(u => u.previousElementSibling.textContent) === 'Linked from the other apps', 'coo1-5: outside links headed "Linked from the other apps"');
     await page.goto(URL + '#lane-supply-chain'); await page.waitForSelector('#supply-chain-cpo1');
     ok(await page.locator('#lv-h').count() === 0, 'supply chain lane has no level filter');
     ok(await page.locator('#supply-chain-cpo1 a[href="#deck-cpo1"]').count() === 1, 'supply chain lane links the CPO deck');
